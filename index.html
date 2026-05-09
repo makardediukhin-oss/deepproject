@@ -3,125 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой первый сайт</title>
+    <title>DeepProject</title>
     <style>
-        :root {
-            --bg: #ffffff;
-            --text: #1a1a1a;
-            --card: #f5f5f7;
-            --accent: #0071e3;
-        }
-        body.dark {
-            --bg: #1a1a1a;
-            --text: #f5f5f7;
-            --card: #2c2c2e;
-            --accent: #0a84ff;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
+        /* Базовые стили и синяя тема */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f2c 0%, #1a2f5d 100%);
             min-height: 100vh;
             display: flex;
-            align-items: center;
             justify-content: center;
-            transition: background 0.3s, color 0.3s;
-            padding: 1rem;
+            align-items: center;
+            color: #fff;
         }
 
-        .card {
-            background: var(--card);
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
             border-radius: 24px;
-            padding: 3rem 2rem;
-            max-width: 500px;
-            width: 100%;
+            padding: 40px 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15);
             text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
-            transition: background 0.3s;
+            min-width: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         h1 {
-            font-size: 2.5rem;
+            font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.5px;
+            margin: 0 0 10px;
+            background: linear-gradient(to right, #4da8ff, #0077ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 119, 255, 0.5);
+            letter-spacing: 2px;
         }
 
-        p {
-            font-size: 1.125rem;
-            opacity: 0.8;
-            margin-bottom: 2rem;
+        .subtitle {
+            font-size: 1.2rem;
+            color: #90b4f0;
+            margin-bottom: 30px;
+            font-weight: 300;
         }
 
-        .btn {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 0.75rem 2rem;
-            border-radius: 50px;
-            font-size: 1rem;
+        .mod-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mod-list li {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            padding: 16px 28px;
+            font-size: 1.4rem;
             font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: opacity 0.2s, transform 0.2s;
-            margin: 0.25rem;
+            color: #d6e4ff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .btn:hover {
-            opacity: 0.85;
-            transform: scale(1.03);
+        .mod-list li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #3b8cff, #00c6ff);
+            border-radius: 4px 0 0 4px;
         }
 
-        .theme-btn {
-            background: transparent;
-            border: 2px solid var(--accent);
-            color: var(--accent);
-            background: transparent;
-            margin-top: 1.5rem;
+        .mod-list li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            border-color: #3b8cff;
+            box-shadow: 0 10px 25px rgba(0, 119, 255, 0.4);
+            color: #ffffff;
         }
 
-        .footer {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            opacity: 0.6;
+        /* Адаптивность для мобильных */
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 25px;
+                margin: 20px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>👋 Привет!</h1>
-        <p>Это мой первый сайт, который работает 24/7 на Cloudflare Pages.</p>
-        <p>Я написал его сам, и теперь он доступен всему миру.</p>
-        <button class="btn" onclick="alert('Спасибо, что зашёл! 🚀')">Нажми на меня</button>
-        <br>
-        <button class="btn theme-btn" id="themeToggle">🌓 Переключить тему</button>
-        <div class="footer">
-            Создано с ❤️ и чистым кодом
-        </div>
+    <div class="container">
+        <h1>DeepProject</h1>
+        <p class="subtitle">Список установленных модов</p>
+        <ul class="mod-list">
+            <li>test1</li>
+            <li>test2</li>
+        </ul>
     </div>
-
-    <script>
-        const body = document.body;
-        const btn = document.getElementById('themeToggle');
-        
-        // Проверяем сохранённую тему
-        if(localStorage.getItem('theme') === 'dark') {
-            body.classList.add('dark');
-        }
-
-        btn.addEventListener('click', () => {
-            body.classList.toggle('dark');
-            // Сохраняем выбор
-            if(body.classList.contains('dark')) {
-                localStorage.setItem('theme', 'dark');
-            } else {
-                localStorage.setItem('theme', 'light');
-            }
-        });
-    </script>
 </body>
 </html>
